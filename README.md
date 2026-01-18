@@ -1,122 +1,190 @@
-# 🚀 Loadscreen FiveM – Noctavia RP
+# 🚀 FiveM Loadscreen – Nord Labs
 
-Loadscreen moderno, fluido e otimizado para servidores **FiveM**, focado em performance, estética profissional e uma excelente experiência do jogador durante o carregamento.
-
----
-
-## 📦 Funcionalidades
-
-- 🎬 Fundo com **vídeo** ou **imagem**
-- 🎵 Música de carregamento em loop
-- 💡 Sistema de **dicas rotativas**
-- 📢 Zona de **eventos / anúncios**
-- 🔄 Barra de progresso animada
-- 🌐 Integração visual com Discord
-- 🎨 Interface moderna (blur, animações, neon)
-- ⚡ Extremamente leve (HTML / CSS / JS puro)
+Modern, smooth, and optimized **FiveM loadscreen**, focused on performance, professional visuals, and an excellent player experience during server loading.
 
 ---
 
-## 📁 Estrutura do Script
+## 📦 Features
 
+- 🎬 Background with **video** or **image**
+- 🎵 Looping loading music
+- 💡 **Rotating tips** system
+- 📢 **Events / announcements** section
+- 🔄 Animated loading progress bar
+- 🌐 Visual Discord integration
+- 🎨 Modern UI (blur, animations, neon effects)
+- ⚡ Extremely lightweight (pure HTML / CSS / JS)
+
+---
+
+## 📁 Script Structure
+
+```
 loadscreen/
+│
 ├── fxmanifest.lua
 ├── index.html
 ├── style.css
 ├── script.js
+│
 ├── assets/
 │   ├── img/
 │   │   ├── logo.png
 │   │   └── background.jpg
+│   │
 │   ├── video/
 │   │   └── intro.mp4
+│   │
 │   └── music/
 │       └── loading.mp3
+│
 └── README.md
+```
 
 ---
 
-## ⚙️ Instalação
+## ⚙️ Installation
 
-1. Coloca a pasta **loadscreen** dentro de:
+1. Place the **loadscreen** folder inside:
+   ```
    resources/
+   ```
 
-2. Abre o ficheiro `server.cfg` e adiciona:
+2. Open `server.cfg` and add:
+   ```
    ensure loadscreen
+   ```
 
-3. Reinicia o servidor ou executa:
+3. Restart the server or run:
+   ```
    refresh
    ensure loadscreen
+   ```
 
 ---
 
-## 🎥 Configuração do Fundo
+## 🎥 Background Setup
 
-### Vídeo (Recomendado)
-Coloca o vídeo em:
+### ▶️ Video (Recommended)
+
+Place your video here:
+```
 assets/video/intro.mp4
+```
 
-### Imagem (Alternativa)
-Edita o ficheiro `style.css` para usar uma imagem de fundo.
+In `index.html`:
+```html
+<video autoplay muted loop>
+  <source src="assets/video/intro.mp4" type="video/mp4">
+</video>
+```
+
+### 🖼️ Image (Alternative)
+
+In `style.css`:
+```css
+body {
+  background: url("assets/img/background.jpg") no-repeat center center fixed;
+  background-size: cover;
+}
+```
 
 ---
 
-## 🎵 Música
+## 🎵 Loading Music
 
-Coloca a música em:
+Place your music file in:
+```
 assets/music/loading.mp3
+```
+
+In `index.html`:
+```html
+<audio autoplay loop>
+  <source src="assets/music/loading.mp3" type="audio/mpeg">
+</audio>
+```
 
 ---
 
-## 💡 Sistema de Dicas
+## 💡 Tips System
 
-Edita o ficheiro `script.js` e altera o array de dicas conforme o teu servidor.
+Edit `script.js`:
+```js
+const tips = [
+  "Always respect roleplay.",
+  "Avoid powergaming and metagaming.",
+  "Use /report to contact the staff.",
+  "Create a unique story for your character.",
+  "Have fun and respect other players."
+];
+```
 
----
-
-## 📢 Eventos / Anúncios
-
-Podes adicionar eventos rotativos diretamente no `script.js`.
-
----
-
-## 🎨 Personalização
-
-- Cores → style.css
-- Textos → index.html / script.js
-- Logo → assets/img/logo.png
-- Vídeo → assets/video/
-- Música → assets/music/
+Tips rotate automatically during loading.
 
 ---
 
-## ⚠️ Recomendações
+## 📢 Events / Announcements
 
-- Vídeos até 20MB
-- Música em mp3
-- Evitar scripts externos pesados
-- Manter o loadscreen leve para carregamento rápido
-
----
-
-## 🛠️ Requisitos
-
-- FiveM atualizado
-- Chromium (default FiveM)
-- Não requer ESX ou QBCore
+Example in `script.js`:
+```js
+const events = [
+  { title: "RP Event", desc: "Friday at 10 PM" },
+  { title: "Update", desc: "New recycling system available" },
+  { title: "Staff", desc: "Applications open on Discord" }
+];
+```
 
 ---
 
-## 📜 Licença
+## 🎨 Customization
 
-Uso livre para servidores RP.
-Proibida a revenda ou redistribuição sem autorização.
+| Element | File |
+|------|------|
+| Colors | `style.css` |
+| Fonts | `index.html` |
+| Logo | `assets/img/logo.png` |
+| Text | `index.html` / `script.js` |
+| Music | `assets/music/` |
+| Video | `assets/video/` |
 
 ---
 
-## 👑 Créditos
+## ⚠️ Recommendations
 
-Desenvolvido para **Noctavia RP**
-Nord / Noctavia Dev Team
+- 🎬 Videos under **20MB**
+- 🎵 Lightweight MP3 files
+- ❌ Avoid heavy external scripts
+- ⚡ Lighter = faster loading
+- ✅ Works on all screen resolutions
 
-Bom roleplay!
+---
+
+## 🛠️ Requirements
+
+- Updated FiveM server
+- Chromium (FiveM default)
+- No ESX or QBCore required
+
+---
+
+## 📜 License
+
+Free to use for **RP servers**.  
+❌ Reselling or redistribution without permission is prohibited.
+
+---
+
+## 👑 Credits
+
+Developed for **Noctavia RP**  
+System & Design: **Nord / Noctavia Dev Team**
+
+---
+
+## 📞 Support
+
+For issues, suggestions, or improvements:
+➡️ Contact the staff via the server Discord.
+
+Enjoy your roleplay! 🚓🏥🔥
